@@ -1,0 +1,70 @@
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.conteudo {
+  flex: 1;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 3rem;
+}
+
+.contador {
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+  margin: 0.5rem 0 1rem;
+}
+
+.rodape {
+  text-align: center;
+  padding: 1.25rem;
+  color: var(--texto-suave);
+  font-size: 0.85rem;
+  border-top: 1px solid var(--borda);
+}
+
+.estado-carregando,
+.estado-erro,
+.estado-vazio {
+  text-align: center;
+  padding: 4rem 1rem;
+  color: var(--texto-suave);
+}
+
+.estado-carregando img,
+.estado-vazio img {
+  width: 64px;
+  margin-bottom: 1rem;
+}
+
+.estado-vazio img {
+  opacity: 0.5;
+  filter: grayscale(1);
+}
+
+.estado-vazio h2,
+.estado-erro h2 {
+  color: var(--texto);
+  margin-bottom: 0.5rem;
+}
+
+.estado-erro {
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: 20px;
+  max-width: 560px;
+  margin: 2rem auto;
+}
+
+.estado-erro__dica code {
+  background: var(--superficie-2);
+  padding: 0.15rem 0.4rem;
+  border-radius: 6px;
+}
+
+.girando {
+  animation: girar 1s linear infinite;
+}

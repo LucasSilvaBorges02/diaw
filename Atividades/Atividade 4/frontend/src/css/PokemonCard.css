@@ -1,0 +1,109 @@
+.pokemon-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.45rem;
+  padding: 1rem 0.9rem 0.9rem;
+  border: 1px solid var(--borda);
+  border-radius: 20px;
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--cor-tipo) 30%, transparent), transparent 55%),
+    var(--superficie);
+  box-shadow: var(--sombra);
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+  animation: aparecer 0.35s ease both;
+}
+
+.pokemon-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--cor-tipo);
+  box-shadow: 0 14px 30px color-mix(in srgb, var(--cor-tipo) 35%, transparent);
+}
+
+.pokemon-card:focus-visible {
+  outline: 3px solid var(--amarelo);
+}
+
+.pokemon-card__id {
+  position: absolute;
+  top: 0.7rem;
+  right: 0.9rem;
+  font-weight: 800;
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+}
+
+.pokemon-card__imagem {
+  width: 120px;
+  height: 120px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--cor-tipo) 35%, transparent), transparent 70%);
+}
+
+.pokemon-card__imagem img {
+  width: 110px;
+  height: 110px;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.35));
+  transition: transform 0.25s;
+}
+
+.pokemon-card:hover .pokemon-card__imagem img {
+  transform: scale(1.1);
+}
+
+.pokemon-card__nome {
+  font-size: 1.1rem;
+}
+
+.pokemon-card__tipos {
+  display: flex;
+  gap: 0.3rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.pokemon-card__atributos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.3rem;
+  width: 100%;
+  margin: 0.35rem 0 0;
+}
+
+.pokemon-card__atributos div {
+  background: var(--superficie-2);
+  border-radius: 8px;
+  padding: 0.25rem 0;
+}
+
+.pokemon-card__atributos dt {
+  font-size: 0.65rem;
+  color: var(--texto-suave);
+  font-weight: 700;
+}
+
+.pokemon-card__atributos dd {
+  margin: 0;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@media (max-width: 480px) {
+  .pokemon-card__imagem,
+  .pokemon-card__imagem img {
+    width: 84px;
+    height: 84px;
+  }
+}

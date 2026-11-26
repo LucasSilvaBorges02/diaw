@@ -1,0 +1,32 @@
+.search-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: var(--superficie);
+  border: 2px solid var(--borda);
+  border-radius: 16px;
+  padding: 0 1rem;
+  box-shadow: var(--sombra);
+  transition: border-color 0.2s;
+}
+
+.search-bar:focus-within {
+  border-color: var(--vermelho);
+}
+
+.search-bar input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  padding: 0.95rem 0.75rem;
+  font-size: 1.05rem;
+  outline: none;
+}
+
+.search-bar__limpar {
+  border: none;
+  background: var(--superficie-2);
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+}

@@ -1,0 +1,157 @@
+:root,
+:root[data-tema='escuro'] {
+  --fundo: #101218;
+  --fundo-2: #181b24;
+  --superficie: #1f2330;
+  --superficie-2: #2a2f3f;
+  --borda: #343a4d;
+  --texto: #f2f3f7;
+  --texto-suave: #9aa1b5;
+  --vermelho: #e3350d;
+  --vermelho-escuro: #b52a0b;
+  --amarelo: #ffcb05;
+  --sombra: 0 10px 30px rgba(0, 0, 0, 0.35);
+  color-scheme: dark;
+}
+
+:root[data-tema='claro'] {
+  --fundo: #f3f4f8;
+  --fundo-2: #e8eaf1;
+  --superficie: #ffffff;
+  --superficie-2: #eef0f5;
+  --borda: #d6d9e3;
+  --texto: #1d1f27;
+  --texto-suave: #5d6373;
+  --sombra: 0 10px 25px rgba(30, 35, 60, 0.12);
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background:
+    radial-gradient(circle at 10% -10%, rgba(227, 53, 13, 0.18), transparent 40%),
+    radial-gradient(circle at 110% 10%, rgba(255, 203, 5, 0.08), transparent 35%),
+    var(--fundo);
+  background-attachment: fixed;
+  color: var(--texto);
+  transition: background-color 0.3s, color 0.3s;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+}
+
+/* Botões reutilizáveis */
+.botao {
+  border: none;
+  border-radius: 999px;
+  padding: 0.6rem 1.1rem;
+  font-weight: 600;
+  transition: transform 0.15s, filter 0.15s, background 0.2s;
+  white-space: nowrap;
+}
+
+.botao:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.08);
+}
+
+.botao:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.botao--primario {
+  background: var(--vermelho);
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(227, 53, 13, 0.35);
+}
+
+.botao--secundario {
+  background: var(--superficie-2);
+  border: 1px solid var(--borda);
+}
+
+.botao--perigo {
+  background: #c62828;
+  color: #fff;
+}
+
+/* Chips de tipo (filtro e formulário) */
+.chip {
+  --cor-tipo: var(--texto-suave);
+  border: 1.5px solid color-mix(in srgb, var(--cor-tipo) 70%, transparent);
+  background: color-mix(in srgb, var(--cor-tipo) 12%, transparent);
+  border-radius: 999px;
+  padding: 0.35rem 0.85rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: background 0.2s, transform 0.15s, color 0.2s;
+}
+
+.chip:hover {
+  transform: translateY(-1px);
+  background: color-mix(in srgb, var(--cor-tipo) 28%, transparent);
+}
+
+.chip--ativo {
+  background: var(--cor-tipo);
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+.chip:not([style]).chip--ativo {
+  background: var(--texto);
+  color: var(--fundo);
+  text-shadow: none;
+}
+
+.toast {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  box-shadow: var(--sombra);
+  padding: 0.8rem 1.3rem;
+  border-radius: 12px;
+  z-index: 200;
+  animation: subir 0.3s ease;
+}
+
+@keyframes subir {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 12px);
+  }
+}
+
+@keyframes girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
