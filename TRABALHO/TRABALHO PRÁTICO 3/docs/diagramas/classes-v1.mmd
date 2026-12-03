@@ -1,0 +1,53 @@
+classDiagram
+    direction TB
+    class Usuario {
+        <<abstract>>
+        -String nome
+        -String login
+        -String senha
+        +validarSenha(String senha) boolean
+    }
+    class Aluno {
+        -String matricula
+        +matricular(Disciplina d, int opcao) void
+        +cancelarMatricula(Disciplina d) void
+    }
+    class Professor {
+        +consultarAlunos(Disciplina d) List~Aluno~
+    }
+    class Secretaria {
+        +gerarCurriculo(String semestre) Curriculo
+    }
+    class Curso {
+        -String nome
+        -int creditos
+    }
+    class Curriculo {
+        -String semestre
+    }
+    class Disciplina {
+        -String nome
+        -int creditos
+        -boolean ativa
+        +int MINIMO_ALUNOS$
+        +int MAXIMO_ALUNOS$
+    }
+    class Matricula {
+        -int opcao
+        -Date data
+    }
+    class SistemaCobranca {
+        <<interface>>
+        +notificar(Aluno a, List~Disciplina~ d) void
+    }
+    Usuario <|-- Aluno
+    Usuario <|-- Professor
+    Usuario <|-- Secretaria
+    Curso "1" *-- "*" Disciplina
+    Secretaria ..> Curriculo : gera
+    Curriculo "1" o-- "*" Disciplina
+    Professor "1" -- "*" Disciplina : leciona
+    Aluno "1" -- "0..6" Matricula
+    Matricula "*" --> "1" Disciplina
+    Aluno "*" --> "1" Curso
+    Aluno ..> SistemaCobranca : notifica

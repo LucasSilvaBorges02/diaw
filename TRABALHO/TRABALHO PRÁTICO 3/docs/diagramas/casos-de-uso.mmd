@@ -1,0 +1,35 @@
+flowchart LR
+    U(["👤 Usuário"])
+    AL(["👤 Aluno"])
+    PR(["👤 Professor"])
+    SE(["👤 Secretaria"])
+    CB(["🖥️ Sistema de Cobranças"])
+    AL -. é um .-> U
+    PR -. é um .-> U
+    SE -. é um .-> U
+
+    subgraph SM["Sistema de Matrículas"]
+        UC01([Fazer login])
+        UC02([Consultar disciplinas disponíveis])
+        UC03([Matricular-se em disciplina])
+        UC04([Cancelar matrícula])
+        UC05([Consultar minhas cobranças])
+        UC06([Consultar alunos matriculados])
+        UC07([Gerar currículo do semestre])
+        UC08([Manter cursos])
+        UC09([Manter alunos])
+        UC10([Manter professores])
+        UC11([Abrir período de matrículas])
+        UC12([Encerrar período de matrículas])
+        UC13([Consultar cobranças])
+        UC14([Notificar sistema de cobranças])
+    end
+
+    U --- UC01
+    AL --- UC02 & UC03 & UC04 & UC05
+    PR --- UC06
+    SE --- UC07 & UC08 & UC09 & UC10 & UC11 & UC12 & UC13
+    UC03 -. include .-> UC14
+    UC04 -. include .-> UC14
+    UC12 -. include .-> UC14
+    UC14 --- CB

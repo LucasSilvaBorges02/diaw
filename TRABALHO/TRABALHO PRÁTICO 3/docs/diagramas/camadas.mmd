@@ -1,0 +1,83 @@
+classDiagram
+    direction LR
+    class AuthController {
+        +login(LoginRequest) LoginResponse
+        +eu(Jwt) UsuarioResponse
+    }
+    class AlunoAreaController {
+        +disponiveis(Jwt) List~DisciplinaResponse~
+        +minhas(Jwt) List~MatriculaResponse~
+        +matricular(Jwt, MatriculaRequest) MatriculaResponse
+        +cancelar(Jwt, String id) MatriculaResponse
+        +cobrancas(Jwt) List~CobrancaResponse~
+    }
+    class ProfessorAreaController {
+        +minhasDisciplinas(Jwt) List~DisciplinaResponse~
+        +alunos(Jwt, String id) List~AlunoMatriculadoResponse~
+    }
+    class PeriodoMatriculaController {
+        +atual() PeriodoResponse
+        +criar(PeriodoRequest) PeriodoResponse
+        +encerrar(String id) EncerramentoResponse
+    }
+    class CadastrosSecretaria {
+        <<CursoController / DisciplinaController / AlunoController / ProfessorController / CobrancaController>>
+        +listar()
+        +criar()
+        +atualizar()
+        +remover()
+    }
+    class AuthService {
+        +login(LoginRequest) LoginResponse
+        +eu(UsuarioLogado) UsuarioResponse
+    }
+    class MatriculaService {
+        +disciplinasDisponiveis(String alunoId) List~DisciplinaResponse~
+        +matricular(String alunoId, MatriculaRequest) MatriculaResponse
+        +cancelar(String alunoId, String matriculaId) MatriculaResponse
+    }
+    class PeriodoMatriculaService {
+        +atual() Optional~PeriodoMatricula~
+        +criar(PeriodoRequest) PeriodoResponse
+        +encerrar(String id) EncerramentoResponse
+    }
+    class DisciplinaService {
+        +contarInscritos(String disciplinaId) long
+        +doProfessor(String professorId) List~DisciplinaResponse~
+        +alunosMatriculados(String disciplinaId) List~AlunoMatriculadoResponse~
+    }
+    class SistemaCobranca {
+        <<interface>>
+        +notificarMatriculas(String alunoId, String semestre) void
+        +fecharSemestre(String semestre) int
+    }
+    class TokenService {
+        +gerar(Usuario) String
+    }
+    class Repositorios {
+        <<MongoRepository>>
+        AlunoRepository
+        ProfessorRepository
+        SecretariaRepository
+        CursoRepository
+        DisciplinaRepository
+        PeriodoMatriculaRepository
+        MatriculaRepository
+        CobrancaRepository
+    }
+    AuthController --> AuthService
+    AlunoAreaController --> MatriculaService
+    AlunoAreaController --> SistemaCobranca
+    ProfessorAreaController --> DisciplinaService
+    PeriodoMatriculaController --> PeriodoMatriculaService
+    CadastrosSecretaria --> DisciplinaService
+    AuthService --> TokenService
+    MatriculaService --> PeriodoMatriculaService
+    MatriculaService --> DisciplinaService
+    MatriculaService --> SistemaCobranca
+    PeriodoMatriculaService --> DisciplinaService
+    PeriodoMatriculaService --> SistemaCobranca
+    AuthService --> Repositorios
+    MatriculaService --> Repositorios
+    DisciplinaService --> Repositorios
+    SistemaCobranca --> Repositorios

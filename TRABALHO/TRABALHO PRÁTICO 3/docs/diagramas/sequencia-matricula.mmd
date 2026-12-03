@@ -1,0 +1,33 @@
+sequenceDiagram
+    autonumber
+    actor A as Aluno
+    participant F as React (Matricula.jsx)
+    participant S as Spring Security
+    participant C as AlunoAreaController
+    participant M as MatriculaService
+    participant P as PeriodoMatriculaService
+    participant D as DisciplinaService
+    participant CB as SistemaCobranca
+    participant DB as MongoDB Atlas
+    A->>F: clica em "+ Obrigatória"
+    F->>S: POST /api/aluno/matriculas {disciplinaId, tipo}
+    S->>S: valida token JWT e perfil ALUNO
+    S->>C: matricular(jwt, dados)
+    C->>M: matricular(alunoId, dados)
+    M->>P: atual()
+    P->>DB: busca período
+    M->>M: período aberto? disciplina do curso e do semestre? já matriculado?
+    M->>DB: conta matrículas ativas do mesmo tipo
+    alt 4 obrigatórias ou 2 optativas
+        M-->>F: 409 "Limite ... atingido"
+    end
+    M->>D: contarInscritos(disciplina)
+    alt 60 alunos ou disciplina não está aberta
+        M-->>F: 409 "matrículas encerradas"
+    end
+    M->>DB: salva Matricula (ATIVA)
+    M->>CB: notificarMatriculas(alunoId, semestre)
+    CB->>DB: atualiza Cobranca (itens e valor total)
+    M-->>C: MatriculaResponse
+    C-->>F: 201 Created
+    F-->>A: "Matrícula confirmada"

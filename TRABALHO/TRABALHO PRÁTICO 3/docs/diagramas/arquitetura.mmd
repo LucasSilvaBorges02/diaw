@@ -1,0 +1,21 @@
+flowchart TB
+    U(["👤 Aluno / Professor / Secretaria"])
+    subgraph FE["Front-end · React 19 + Vite"]
+        P["Páginas por perfil<br/>Login · Matrícula · Minhas disciplinas · Secretaria"]
+        AC["AuthContext<br/>(token JWT no localStorage)"]
+        API["services/api.js<br/>(fetch + Authorization: Bearer)"]
+        P --> AC --> API
+    end
+    subgraph BE["Back-end · Spring Boot 4 · Java 25"]
+        SEC["Spring Security<br/>OAuth2 Resource Server (JWT)<br/>ROLE_ALUNO · ROLE_PROFESSOR · ROLE_SECRETARIA"]
+        CT["Controllers REST<br/>/api/auth · /api/aluno · /api/professor · /api/secretaria"]
+        SV["Services<br/>regras de matrícula, período e currículo"]
+        CB["SistemaCobranca<br/>(interface → CobrancaService)"]
+        RP["Repositories<br/>Spring Data MongoDB"]
+        SEC --> CT --> SV --> RP
+        SV --> CB --> RP
+    end
+    DB[("MongoDB Atlas<br/>alunos · professores · secretarias<br/>cursos · disciplinas · periodos<br/>matriculas · cobrancas")]
+    U --> P
+    API -- "HTTP/JSON" --> SEC
+    RP -- "mongodb+srv://" --> DB

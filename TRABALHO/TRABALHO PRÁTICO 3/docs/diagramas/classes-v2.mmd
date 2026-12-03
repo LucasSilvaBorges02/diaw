@@ -1,0 +1,139 @@
+classDiagram
+    direction TB
+    class Usuario {
+        <<abstract>>
+        -String id
+        -String nome
+        -String login
+        -String senha
+        +getPerfil()* Perfil
+    }
+    class Aluno {
+        <<Document alunos>>
+        -String matricula
+        -String cursoId
+        +getPerfil() Perfil
+    }
+    class Professor {
+        <<Document professores>>
+        +getPerfil() Perfil
+    }
+    class Secretaria {
+        <<Document secretarias>>
+        +getPerfil() Perfil
+    }
+    class Perfil {
+        <<enumeration>>
+        ALUNO
+        PROFESSOR
+        SECRETARIA
+    }
+    class Curso {
+        <<Document cursos>>
+        -String id
+        -String nome
+        -int creditos
+    }
+    class Disciplina {
+        <<Document disciplinas>>
+        +int MINIMO_ALUNOS = 3$
+        +int MAXIMO_ALUNOS = 60$
+        -String id
+        -String codigo
+        -String nome
+        -int creditos
+        -double valor
+        -String semestre
+        -String cursoId
+        -String professorId
+        -StatusDisciplina status
+        +aceitaMatricula(long inscritos) boolean
+        +definirSituacaoFinal(long inscritos) void
+    }
+    class StatusDisciplina {
+        <<enumeration>>
+        ABERTA
+        ATIVA
+        CANCELADA
+    }
+    class PeriodoMatricula {
+        <<Document periodos>>
+        -String id
+        -String semestre
+        -LocalDate dataInicio
+        -LocalDate dataFim
+        -boolean encerrado
+        +estaAberto(LocalDate hoje) boolean
+        +encerrar() void
+    }
+    class Matricula {
+        <<Document matriculas>>
+        -String id
+        -String alunoId
+        -String disciplinaId
+        -String semestre
+        -TipoMatricula tipo
+        -StatusMatricula status
+        -LocalDateTime dataMatricula
+        -LocalDateTime dataCancelamento
+        +isAtiva() boolean
+        +cancelar() void
+        +cancelarPorDisciplina() void
+    }
+    class TipoMatricula {
+        <<enumeration>>
+        OBRIGATORIA (limite 4)
+        OPTATIVA (limite 2)
+        +getLimite() int
+    }
+    class StatusMatricula {
+        <<enumeration>>
+        ATIVA
+        CANCELADA
+        DISCIPLINA_CANCELADA
+    }
+    class Cobranca {
+        <<Document cobrancas>>
+        -String id
+        -String alunoId
+        -String semestre
+        -List~ItemCobranca~ itens
+        -double valorTotal
+        -boolean fechada
+        -LocalDateTime atualizadaEm
+        +atualizarItens(List~ItemCobranca~ itens) void
+    }
+    class ItemCobranca {
+        <<record>>
+        String disciplinaId
+        String codigo
+        String nome
+        double valor
+    }
+    class SistemaCobranca {
+        <<interface>>
+        +notificarMatriculas(String alunoId, String semestre) void
+        +fecharSemestre(String semestre) int
+    }
+    class CobrancaService {
+        +notificarMatriculas(String alunoId, String semestre) void
+        +fecharSemestre(String semestre) int
+    }
+
+    Usuario <|-- Aluno
+    Usuario <|-- Professor
+    Usuario <|-- Secretaria
+    Usuario ..> Perfil
+    Curso "1" *-- "*" Disciplina : constituído por
+    Aluno "*" --> "1" Curso : cursa
+    Disciplina "*" --> "1" Professor : lecionada por
+    Disciplina --> StatusDisciplina
+    PeriodoMatricula "1" .. "*" Disciplina : mesmo semestre
+    Matricula "*" --> "1" Aluno
+    Matricula "*" --> "1" Disciplina
+    Matricula --> TipoMatricula
+    Matricula --> StatusMatricula
+    Cobranca "*" --> "1" Aluno : cobrado
+    Cobranca "1" *-- "*" ItemCobranca
+    SistemaCobranca <|.. CobrancaService
+    CobrancaService ..> Cobranca : grava
